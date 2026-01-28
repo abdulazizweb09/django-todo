@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Task tafsiloti</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+  <header class="bg-white shadow sticky top-0">
+    <div class="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-indigo-600">TodoApp</h1>
+      <a href="#" class="text-sm text-indigo-600 hover:underline">
+        Rejalaringni nazorat qil
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-6 py-10">
+
+    <div class="bg-white rounded-2xl shadow p-8 space-y-6">
+
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-bold">
+          {{ todo.name }}
+        </h2>
+
+        {% if todo.is_done %}
+          <span class="px-4 py-1 text-sm rounded-full bg-green-100 text-green-700">
+            Bajarilgan
+          </span>
+        {% else %}
+          <span class="px-4 py-1 text-sm rounded-full bg-yellow-100 text-yellow-700">
+            Jarayonda
+          </span>
+        {% endif %}
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold text-gray-500 mb-1">Tavsif</h3>
+        <p class="text-gray-700 leading-relaxed">
+          {{ todo.dec }}
+        </p>
+      </div>
+
+      <div class="flex gap-4 pt-4 border-t">
+
+        <!-- <a
+          href="#"
+          class="px-5 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition"
+        >
+          {% if todo.is_done %}
+            Qayta ochish
+          {% else %}
+            Bajarildi deb belgilash
+          {% endif %}
+        </a> -->
+
+        <a
+          href="/"
+          class="px-5 py-2 rounded-lg bg-red-500 text-white hover:bg-red-600 transition"
+        >
+          ortga
+        </a>
+
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Todo App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-100 min-h-screen">
+    <header class="bg-white shadow sticky top-0 z-50">
+      <div
+        class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <h1 class="text-2xl font-bold text-indigo-600">TodoApp</h1>
+        <span class="text-sm text-gray-500">Rejalaringni nazorat qil</span>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-8 space-y-8">
+      <section class="bg-white rounded-2xl shadow p-6">
+        <h2 class="text-xl font-semibold mb-4">Yangi task qoshish</h2>
+
+        <form method="post" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          {% csrf_token %}
+
+          <input
+            type="text"
+            name="name"
+            placeholder="Task nomi"
+            class="col-span-1 md:col-span-1 border rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500"
+            required
+          />
+
+          <input
+            type="text"
+            name="dec"
+            placeholder="Qisqacha tavsif"
+            class="col-span-1 md:col-span-2 border rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500"
+            required
+          />
+          <div class="flex items-center gap-3">
+            <label for="isdone">bajarildi:</label>
+            <input
+              type="checkbox"
+              name="isdone"
+              id="isdone"
+              placeholder="bajarili"
+              class="col-span-1 md:col-span-2 border rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+          <!-- <select
+          name="tanlash"
+          class="border rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500"
+        >
+          <option value="kunlik">Kunlik</option>
+          <option value="haftalik">Haftalik</option>
+          <option value="oylik">Oylik</option>
+        </select> -->
+
+          <button
+            type="submit"
+            class="md:col-span-4 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg font-semibold transition"
+          >
+            Qoshish
+          </button>
+        </form>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold">Barcha tasklar</h2>
+
+        {% if todos %} {% for todo in todos %}
+        <!-- <a href="/details/{{todo.id}}"> -->
+          <div
+          onclick="godetails(`{{todo.id}}`)"
+            class="bg-white cursor-pointer rounded-xl shadow p-5 flex justify-between items-center"
+          >
+            <div>
+              <h3 class="font-semibold text-lg">{{ todo.name }}</h3>
+              <p class="text-gray-600 text-sm mt-1">{{ todo.dec }}</p>
+            </div>
+
+            <!-- <div class="flex items-center gap-4">
+              <span class="text-xs px-3 py-1 rounded-full
+                {% if todo.tanlash == 'kunlik' %} bg-green-100 text-green-700
+                {% elif todo.tanlash == 'haftalik' %} bg-blue-100 text-blue-700
+                {% else %} bg-purple-100 text-purple-700 {% endif %}
+              ">
+                {{ todo.tanlash }}
+              </span> -->
+            <div class="gap-3 flex items-center">
+              <a href="edit/{{todo.id}}" class="text-green-700 hover:text-green-800 cursor-pointer">edit</a>
+            <a href="delete/{{todo.id}}" class="text-red-500 cursor-pointer hover:text-red-700">ochirish</a>
+            </div>
+          </div>
+        <!-- </a> -->
+        {% endfor %} {% else %}
+        <div class="text-center text-gray-500 py-10">Hozircha task yo‘q 😴</div>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+  <script>
+    function godetails(id) {
+      window.location.href=`/details/${id}`
+    }
+  </script>
+</html>
